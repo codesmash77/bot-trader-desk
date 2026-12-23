@@ -12,3 +12,6 @@ Node 24: npm test, npm run build. Serve the generated dist directory with a stat
 Rank Relay: original animated SVG insignia and static browser and PWA icons; no third-party character mark or external assets.
 
 Header motion defaults on using inline Rank Relay paths; the OS reduced-motion preference slows the emblem rather than hiding motion. The footer Logo motion menu allows an explicit pause or restart without changing simulated workspace data. Static PWA/favicon assets stay static.
+
+### Global market atlas (research-only)
+Exchange-qualified, hand-curated illustrative directory across India, South Korea, US, UAE, Japan, Hong Kong, UK, Europe and separate crypto references. Search, watchlist and up to three normalized comparisons; all prices fabricated and timestamped as fixtures. No live/delayed provider or execution for this directory. See [data-entitlement and implementation roadmap](GLOBAL-RESEARCH-ROADMAP.md).
