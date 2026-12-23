@@ -1,0 +1,7 @@
+dist/
+deliverables/
+qa-*.png
+showcase-*.png
+.env
+.env.*
+node_modules/
