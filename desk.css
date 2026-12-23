@@ -47,3 +47,18 @@ body{font-size:14px}.top{gap:8px}.top nav a{padding-inline:11px}main[data-route=
 
 /* Rank Relay original animated insignia; keep terminal layout and accessibility intact. */
 .brand picture{display:block;line-height:0;flex:none}.brand picture img{display:block;animation:none;transform:none;opacity:1}
+
+/* Rank Relay is an inline decorative vector. Full motion is the app default,
+   including a gentler (not static) reduced-motion preference. */
+.brand .rank-mark{display:block;flex:none;width:40px;height:40px;overflow:visible;transform-origin:center;animation:rank-frame 4.4s ease-in-out infinite;will-change:transform}
+.rank-mark .rank-orbit{transform-box:view-box;transform-origin:96px 96px;stroke-width:6;animation:rank-orbit 6s linear infinite}
+.rank-mark .crest{transform-box:view-box;transform-origin:96px 96px;animation:rank-crest 4.4s ease-in-out infinite}
+@keyframes rank-frame{0%,100%{transform:translateY(0) rotate(-5deg) scale(.96)}50%{transform:translateY(-2px) rotate(5deg) scale(1.04)}}
+@keyframes rank-orbit{to{transform:rotate(360deg)}}
+@keyframes rank-crest{0%,100%{transform:scale(.91) translateY(3px)}50%{transform:scale(1.06) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.brand .rank-mark{animation:rank-frame-gentle 7s ease-in-out infinite}.rank-mark .rank-orbit{animation-duration:10s}.rank-mark .crest{animation-duration:7s}}
+@keyframes rank-frame-gentle{0%,100%{transform:rotate(-3deg) scale(.98)}50%{transform:rotate(3deg) scale(1.02)}}
+.brand[data-logo-paused=true] .rank-mark,.brand[data-logo-paused=true] .rank-mark *{animation-play-state:paused!important}
+.logo-motion-menu{position:relative;flex:none;font-size:.86rem}.logo-motion-menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:7px 9px;color:var(--ink);list-style:none}.logo-motion-menu summary::after{content:"↻";padding-left:.35em;color:var(--green)}.logo-motion-menu summary::-webkit-details-marker{display:none}
+.logo-motion-actions{position:absolute;right:0;bottom:100%;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px var(--shadow);padding:4px;display:grid;gap:2px;min-width:160px}.logo-motion-actions button{white-space:nowrap;text-align:left;background:var(--rail);border:1px solid var(--line);border-radius:4px}
+@media(max-width:520px){.brand .rank-mark{width:36px;height:36px}.logo-motion-menu .logo-motion-actions{right:auto;left:0}}

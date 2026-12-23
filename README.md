@@ -9,4 +9,6 @@ Node 24: npm test, npm run build. Serve the generated dist directory with a stat
 - Local browser storage, export synthetic CSV, explicit reset. Corrupt local records cannot produce an empty misleading CSV; export the exact original or explicitly preserve it in a separate recovery backup before starting fresh. Installable PWA with version-stamped, integrity-checked offline shell and conservative old-shell retention through explicit activation; native activation alone reclaims unpinned prior releases. If 24 exact shells accumulate, wait for native activation rather than deleting unknown clients. Active simulation input or replay defers automatic refresh.
 - Self-hosted Oxanium, Alegreya Sans and Geist Mono (Latin subset) under their included OFL licenses; original CSS/SVG styling and artwork. Handle-only credit codesmash77.
 
-Rank Relay: original animated SVG insignia and static reduced-motion, browser and PWA icons; no third-party character mark or external assets.
+Rank Relay: original animated SVG insignia and static browser and PWA icons; no third-party character mark or external assets.
+
+Header motion defaults on using inline Rank Relay paths; the OS reduced-motion preference slows the emblem rather than hiding motion. The footer Logo motion menu allows an explicit pause or restart without changing simulated workspace data. Static PWA/favicon assets stay static.

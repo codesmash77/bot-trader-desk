@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="BotTrader Rank Relay emblem"><style>
 .crest{transform-box:view-box;transform-origin:96px 96px;animation:crease 5.8s ease-in-out infinite}
 .phase-trace{transform-box:view-box;transform-origin:96px 96px;animation:trace 5.8s ease-in-out infinite}
-.rank-orbit{transform-box:view-box;transform-origin:96px 96px;animation:orbit 14s linear infinite}
+.rank-orbit{transform-box:view-box;transform-origin:96px 96px;animation:orbit 6s linear infinite}
 .core-mirror{animation:mirror 5.8s ease-in-out infinite}
 @keyframes crease{0%,100%{transform:translate(0,0) skewY(0deg) scaleX(1)}32%{transform:translate(-2px,0) skewY(-3deg) scaleX(.94)}66%{transform:translate(2px,0) skewY(2deg) scaleX(.98)}}
 @keyframes trace{0%,100%{transform:rotate(0);opacity:.65}50%{transform:rotate(12deg);opacity:1}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes mirror{0%,100%{opacity:.8}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.crest,.phase-trace,.rank-orbit,.core-mirror{animation:none}}
+@media(prefers-reduced-motion:reduce){.crest,.phase-trace,.core-mirror{animation-duration:7s}.rank-orbit{animation-duration:10s}}
 </style><rect x="4" y="4" width="184" height="184" rx="34" fill="#0a0f1d" stroke="#315650" stroke-width="3"/><circle cx="96" cy="96" r="67" fill="none" stroke="#294e49" stroke-width="3" stroke-dasharray="26 7 4 7"/>
 <g class="rank-orbit" fill="none" stroke="#a78bfa" stroke-width="4"><path d="M96 21V29M171 96H163M96 171V163M21 96H29"/><path d="M43 43L49 49M149 43L143 49M149 149L143 143M43 149L49 143" stroke="#45dfa2"/></g><g><g class="crest"><g fill="#45dfa2"><path d="M96 34L133 58L110 67L96 56L82 67L59 58Z"/><path d="M42 76L65 69L65 108L86 129L77 154L42 119Z"/><path d="M150 76L127 69L127 108L106 129L115 154L150 119Z"/></g>
 <path d="M96 71L118 93L96 115L74 93Z" fill="#e0fff0"/><path d="M96 81L108 93L96 105L84 93Z" fill="#123c37"/>
