@@ -48,15 +48,15 @@ body{font-size:14px}.top{gap:8px}.top nav a{padding-inline:11px}main[data-route=
 /* Rank Relay original animated insignia; keep terminal layout and accessibility intact. */
 .brand picture{display:block;line-height:0;flex:none}.brand picture img{display:block;animation:none;transform:none;opacity:1}
 
-/* Rank Relay is an inline decorative vector. Full motion is the app default,
-   including a gentler (not static) reduced-motion preference. */
+/* Rank Relay is an inline decorative vector. Full motion by default;
+   the visible menu offers explicitly selected gentle or paused motion. */
 .brand .rank-mark{display:block;flex:none;width:40px;height:40px;overflow:visible;transform-origin:center;animation:rank-frame 4.4s ease-in-out infinite;will-change:transform}
 .rank-mark .rank-orbit{transform-box:view-box;transform-origin:96px 96px;stroke-width:6;animation:rank-orbit 6s linear infinite}
 .rank-mark .crest{transform-box:view-box;transform-origin:96px 96px;animation:rank-crest 4.4s ease-in-out infinite}
 @keyframes rank-frame{0%,100%{transform:translateY(0) rotate(-5deg) scale(.96)}50%{transform:translateY(-2px) rotate(5deg) scale(1.04)}}
 @keyframes rank-orbit{to{transform:rotate(360deg)}}
 @keyframes rank-crest{0%,100%{transform:scale(.91) translateY(3px)}50%{transform:scale(1.06) translateY(-3px)}}
-@media(prefers-reduced-motion:reduce){.brand .rank-mark{animation:rank-frame-gentle 7s ease-in-out infinite}.rank-mark .rank-orbit{animation-duration:10s}.rank-mark .crest{animation-duration:7s}}
+.brand[data-logo-mode=gentle] .rank-mark{animation:rank-frame-gentle 7s ease-in-out infinite}.brand[data-logo-mode=gentle] .rank-mark .rank-orbit{animation-duration:10s}.brand[data-logo-mode=gentle] .rank-mark .crest{animation-duration:7s}
 @keyframes rank-frame-gentle{0%,100%{transform:rotate(-3deg) scale(.98)}50%{transform:rotate(3deg) scale(1.02)}}
 .brand[data-logo-paused=true] .rank-mark,.brand[data-logo-paused=true] .rank-mark *{animation-play-state:paused!important}
 .logo-motion-menu{position:relative;flex:none;font-size:.86rem}.logo-motion-menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:7px 9px;color:var(--ink);list-style:none}.logo-motion-menu summary::after{content:"↻";padding-left:.35em;color:var(--green)}.logo-motion-menu summary::-webkit-details-marker{display:none}
@@ -68,3 +68,35 @@ body{font-size:14px}.top{gap:8px}.top nav a{padding-inline:11px}main[data-route=
 @media(max-width:650px){.global-filters{grid-template-columns:1fr 1fr}.global-filters label:first-child{grid-column:1/-1}.global-summary{font-size:.7rem}}
 .global-chart-labels{fill:var(--muted);font:9px GeistMono,monospace}
 @media(max-width:650px){.global-table{min-width:0!important;width:100%;display:block}.global-table thead{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.global-table tbody{display:grid;gap:8px}.global-table tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:10px;border:1px solid var(--line);border-radius:4px}.global-table td{display:block;padding:4px 0;border:0;min-width:0!important;overflow-wrap:anywhere}.global-table td:first-child,.global-table td:last-child{grid-column:1/-1}.global-table td[data-label]:not(:first-child):not(:last-child)::before{content:attr(data-label);display:block;font-size:.7rem;text-transform:uppercase;color:var(--muted)}.global-actions button{flex:1 1 40%}.global-panel .panel-heading{flex-wrap:wrap}}
+
+/* Narrow responsive navigation: six legible, independently hittable routes.
+   No sticky overlay or page-wide sideways scroll; keep current view/draft. */
+.top nav a{min-width:44px}
+.top nav a:focus-visible{outline-offset:-3px}
+@media(max-width:850px){.top nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:4px}.top nav a{min-width:44px;min-height:44px;padding:7px 4px;font-size:.76rem;justify-content:center}}
+@media(max-width:520px){.top{grid-template-columns:minmax(0,1fr) auto 44px;gap:4px;padding-inline:9px}.top .brand{min-width:0;font-size:.83rem}.top .brand small{font-size:.56rem}.top .badge{white-space:normal;text-align:center;max-width:98px;font-size:.66rem;line-height:1.15;padding:4px}.top nav{grid-template-columns:repeat(3,minmax(0,1fr))}.top nav a{font-size:.78rem;min-height:44px;min-width:44px}}
+/* Contrast-safe essential outlines and comparison signals without changing
+   synthetic values or dark chart colors. */
+html[data-theme=light]{--control-edge:#607566;--comparison-0:#087148;--comparison-1:#6843b5;--comparison-2:#945919}
+html[data-theme=light] :is(button,input,select,.badge,.symbol-select select,.logo-motion-actions,.logo-motion-actions button,.top nav a[aria-current=page]){border-color:var(--control-edge)}
+html[data-theme=light] .primary{border-color:#087148}
+html[data-theme=light] .global-compare .series-0{stroke:var(--comparison-0)}
+html[data-theme=light] .global-compare .series-1{stroke:var(--comparison-1)}
+html[data-theme=light] .global-compare .series-2{stroke:var(--comparison-2)}
+html[data-theme=light] .global-legend .legend-0{background:var(--comparison-0)}
+html[data-theme=light] .global-legend .legend-1{background:var(--comparison-1)}
+html[data-theme=light] .global-legend .legend-2{background:var(--comparison-2)}
+/* Compact, in-flow update status; diagnostic copy and check remain available. */
+.update-control{position:relative;max-width:100%;min-width:0;margin-left:auto}
+.update-control summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;min-height:44px;min-width:44px;padding:6px 9px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:var(--panel)}
+.update-control summary::-webkit-details-marker{display:none}
+.update-control summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.update-control summary #update-indicator{font:600 .69rem var(--mono);color:var(--muted)}
+.update-control summary #update-indicator[data-tone=ready]{color:var(--green)}
+.update-control summary #update-indicator[data-tone=warning]{color:var(--orange)}
+.update-control[open]{flex:0 1 min(100%,340px);margin-left:0}
+.update-control .update-detail{display:grid;gap:4px;padding:6px;border:1px solid var(--line);background:var(--panel);border-radius:5px;overflow-wrap:anywhere}
+.update-control .update-detail button{justify-self:start}
+.update-control #update{margin:0;font-size:.77rem}
+html[data-theme=light] .update-control summary{border-color:var(--control-edge)}
+@media(max-width:520px){.update-control{margin-left:0}.update-control[open]{flex-basis:100%}}
