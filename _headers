@@ -13,3 +13,6 @@
   Cache-Control: no-store
 /index.html
   Cache-Control: no-cache
+
+/paper-handoff/v1/*
+  Cache-Control: no-store
