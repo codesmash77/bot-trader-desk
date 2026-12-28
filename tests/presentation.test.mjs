@@ -40,13 +40,13 @@ test('compact update disclosure is initially closed; honest status labels and ex
  assert.equal(updateIndicator('Unknown').label,'Checking');
  assert.match(app,/initUpdate\(\{safe:\(\)=>!busy&&!readError&&!draftDirty&&!playing&&!dialog.open/);
 });
-test('logo full on first mount independent of OS, gentle/pause explicitly selected, restart defaults full',()=>{
- assert.match(app,/let explicitLogoPause=false,gentleLogo=false/);
- assert.match(app,/dataset.logoMode=gentleLogo\?'gentle':'full'/);
- assert.match(app,/if\(showFeedback\)gentleLogo=false/);
- assert.match(app,/gentleToggle.addEventListener\('click',\(\)=>\{gentleLogo=!gentleLogo;restartLogo\(false\)\}\)/);
- assert.match(css,/\.brand\[data-logo-mode=gentle\] \.rank-mark\{animation:rank-frame-gentle/);
- assert.doesNotMatch(css,/@media\(prefers-reduced-motion:reduce\)\{\.brand \.rank-mark/);
+test('logo always full when visible; hidden suspension and recovery, no manual motion UI',()=>{
+ assert.match(app,/dataset.logoPaused=String\(document.hidden\)/);
+ assert.match(app,/dataset.logoMode='full'/);
+ assert.match(app,/function recoverLogo\(\)\{syncLogo\(\);if\(!document.hidden\)/);
+ assert.match(app,/document.addEventListener\('visibilitychange',recoverLogo\)/);
  assert.match(css,/\.brand\[data-logo-paused=true\] \.rank-mark/);
- assert.match(html,/<button id="gentle-logo-motion" type="button" aria-pressed="false">Gentle logo motion<\/button>/);
+ assert.doesNotMatch(html,/logo-motion-menu|gentle-logo-motion|toggle-logo-motion|restart-motion/);
+ assert.doesNotMatch(app,/gentleLogo|explicitLogoPause|motionToggle/);
+ assert.doesNotMatch(css,/data-logo-mode=gentle|logo-motion-menu/);
 });

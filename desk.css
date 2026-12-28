@@ -48,20 +48,15 @@ body{font-size:14px}.top{gap:8px}.top nav a{padding-inline:11px}main[data-route=
 /* Rank Relay original animated insignia; keep terminal layout and accessibility intact. */
 .brand picture{display:block;line-height:0;flex:none}.brand picture img{display:block;animation:none;transform:none;opacity:1}
 
-/* Rank Relay is an inline decorative vector. Full motion by default;
-   the visible menu offers explicitly selected gentle or paused motion. */
+/* Rank Relay: full-motion artwork, suspended automatically only when hidden. */
 .brand .rank-mark{display:block;flex:none;width:40px;height:40px;overflow:visible;transform-origin:center;animation:rank-frame 4.4s ease-in-out infinite;will-change:transform}
 .rank-mark .rank-orbit{transform-box:view-box;transform-origin:96px 96px;stroke-width:6;animation:rank-orbit 6s linear infinite}
 .rank-mark .crest{transform-box:view-box;transform-origin:96px 96px;animation:rank-crest 4.4s ease-in-out infinite}
 @keyframes rank-frame{0%,100%{transform:translateY(0) rotate(-5deg) scale(.96)}50%{transform:translateY(-2px) rotate(5deg) scale(1.04)}}
 @keyframes rank-orbit{to{transform:rotate(360deg)}}
 @keyframes rank-crest{0%,100%{transform:scale(.91) translateY(3px)}50%{transform:scale(1.06) translateY(-3px)}}
-.brand[data-logo-mode=gentle] .rank-mark{animation:rank-frame-gentle 7s ease-in-out infinite}.brand[data-logo-mode=gentle] .rank-mark .rank-orbit{animation-duration:10s}.brand[data-logo-mode=gentle] .rank-mark .crest{animation-duration:7s}
-@keyframes rank-frame-gentle{0%,100%{transform:rotate(-3deg) scale(.98)}50%{transform:rotate(3deg) scale(1.02)}}
 .brand[data-logo-paused=true] .rank-mark,.brand[data-logo-paused=true] .rank-mark *{animation-play-state:paused!important}
-.logo-motion-menu{position:relative;flex:none;font-size:.86rem}.logo-motion-menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:7px 9px;color:var(--ink);list-style:none}.logo-motion-menu summary::after{content:"↻";padding-left:.35em;color:var(--green)}.logo-motion-menu summary::-webkit-details-marker{display:none}
-.logo-motion-actions{position:absolute;right:0;bottom:100%;z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px var(--shadow);padding:4px;display:grid;gap:2px;min-width:160px}.logo-motion-actions button{white-space:nowrap;text-align:left;background:var(--rail);border:1px solid var(--line);border-radius:4px}
-@media(max-width:520px){.brand .rank-mark{width:36px;height:36px}.logo-motion-menu .logo-motion-actions{right:auto;left:0}}
+@media(max-width:520px){.brand .rank-mark{width:36px;height:36px}}
 .global-summary{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 14px;margin-bottom:12px;font-family:GeistMono,monospace;color:var(--muted);font-size:.78rem;border:1px solid var(--line)}
 .global-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:15px 0;align-items:end}
 .global-filters input,.global-filters select{width:100%;min-width:0}.global-table td small,.global-details small{display:block;margin-top:4px;color:var(--muted)}.global-table td{vertical-align:middle}.global-actions{display:flex;flex-wrap:wrap;gap:6px}.global-actions button[aria-pressed=true],#watch-only[aria-pressed=true]{outline:1px solid var(--green);color:var(--green)}.global-compare{margin-top:16px}.global-compare svg{width:100%;max-height:230px;display:block;color:var(--muted)}.global-legend,.global-details{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.global-legend span{display:flex;align-items:center;gap:6px}.global-legend i{width:12px;height:12px;border-radius:3px}.legend-0{background:#45dfa2}.legend-1{background:#a78bfa}.legend-2{background:#f5b75f}.global-details article{border:1px solid var(--line);padding:10px;flex:1 1 200px}.global-panel td:first-child{min-width:160px}
@@ -78,7 +73,7 @@ body{font-size:14px}.top{gap:8px}.top nav a{padding-inline:11px}main[data-route=
 /* Contrast-safe essential outlines and comparison signals without changing
    synthetic values or dark chart colors. */
 html[data-theme=light]{--control-edge:#607566;--comparison-0:#087148;--comparison-1:#6843b5;--comparison-2:#945919}
-html[data-theme=light] :is(button,input,select,.badge,.symbol-select select,.logo-motion-actions,.logo-motion-actions button,.top nav a[aria-current=page]){border-color:var(--control-edge)}
+html[data-theme=light] :is(button,input,select,.badge,.symbol-select select,.top nav a[aria-current=page]){border-color:var(--control-edge)}
 html[data-theme=light] .primary{border-color:#087148}
 html[data-theme=light] .global-compare .series-0{stroke:var(--comparison-0)}
 html[data-theme=light] .global-compare .series-1{stroke:var(--comparison-1)}
@@ -100,3 +95,19 @@ html[data-theme=light] .global-legend .legend-2{background:var(--comparison-2)}
 .update-control #update{margin:0;font-size:.77rem}
 html[data-theme=light] .update-control summary{border-color:var(--control-edge)}
 @media(max-width:520px){.update-control{margin-left:0}.update-control[open]{flex-basis:100%}}
+
+/* Paper desk: cinema-grade midnight surfaces, cool silver daylight.
+   The trading simulator, signed worker and paper-only controls stay unchanged. */
+html[data-theme=light]{--ink:#203644;--muted:#455963;--bg:#e6ebef;--panel:#f9fcfe;--line:#a8b5bf;--green:#116c4b;--orange:#8b5011;--red:#a82d38;--shadow:#35485b16;--card:#e1e9ef;--grid:#d4dee5;--control-edge:#657784}
+html[data-theme=light] .ambient{background:radial-gradient(ellipse at 85% 20%,#a4c6d22a,transparent 62%),repeating-linear-gradient(0deg,transparent 0 47px,var(--grid) 48px 49px),repeating-linear-gradient(90deg,transparent 0 47px,var(--grid) 48px 49px)}
+:where(.stat,.panel){border-radius:14px}
+.stat{background:linear-gradient(145deg,var(--panel),var(--card));padding:clamp(10px,1.4vw,18px);position:relative}
+.panel{box-shadow:0 12px 28px var(--shadow);padding:clamp(12px,1.7vw,24px)}
+button,input,select{border-radius:8px}
+.top nav a{border-radius:8px 8px 4px 4px}
+.metric{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.hero{gap:12px}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.85rem);text-wrap:balance}
+.hero p{margin-top:6px}
+@media(max-width:760px){.hero{padding-block:12px 15px;align-items:stretch}.hero .symbol-select{min-width:0}.stat{padding:11px}.panel{border-radius:11px}.side{gap:9px}.layout{gap:9px}}
+@media(max-width:420px){.hero{gap:10px}.hero h1{font-size:clamp(1.75rem,7vw,2.5rem)}.metric{font-size:clamp(.95rem,4vw,1.25rem)}.stat{padding:9px}.panel .row{gap:6px}.top nav a{padding-inline:5px}}
