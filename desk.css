@@ -111,3 +111,134 @@ button,input,select{border-radius:8px}
 .hero p{margin-top:6px}
 @media(max-width:760px){.hero{padding-block:12px 15px;align-items:stretch}.hero .symbol-select{min-width:0}.stat{padding:11px}.panel{border-radius:11px}.side{gap:9px}.layout{gap:9px}}
 @media(max-width:420px){.hero{gap:10px}.hero h1{font-size:clamp(1.75rem,7vw,2.5rem)}.metric{font-size:clamp(.95rem,4vw,1.25rem)}.stat{padding:9px}.panel .row{gap:6px}.top nav a{padding-inline:5px}}
+
+/* PAPER CHAMBER — exhibition object, precise paper-only workstation.
+   The art is non-data, all figures and controls are fixed in their layout. */
+:root{--ink:#e9f1f0;--muted:#b0c0c2;--bg:#0a1013;--panel:#111b20;--rail:#17262a;--line:#3a5358;--grid:#24373b;--card:#1a2a2f;--green:#80efbc;--orange:#f2be80;--red:#ff9a9a;--accent:#b1a4f2;--shadow:#030b0e66;--control-edge:#698588}
+html[data-theme=light]{--ink:#172c30;--muted:#3e575b;--bg:#e9eeed;--panel:#fafcfa;--rail:#e6edeb;--line:#9eb3b0;--grid:#d4dfdc;--card:#dfe9e5;--green:#086b48;--orange:#81521f;--red:#a02d3d;--accent:#6047a0;--shadow:#25434015;--control-edge:#647b76}
+body{font-size:16px}
+.ambient{background:radial-gradient(ellipse at 88% 4%,#36766b24,transparent 46%),linear-gradient(135deg,var(--bg),var(--panel));}
+.ambient i{opacity:.065;animation-duration:25s}
+.top{border-bottom:1px solid var(--line);background:var(--panel);gap:clamp(7px,1vw,16px);padding-block:12px}
+.top .brand{font-size:.94rem;letter-spacing:-.04em}
+.top .brand small{font-size:.62rem;letter-spacing:.14em}
+.top nav a{font-family:var(--body);font-size:1rem;font-weight:700;letter-spacing:0;padding:10px 14px}
+.top nav a[aria-current=page]{box-shadow:inset 0 -2px var(--green);color:var(--green);border-radius:4px;background:var(--card);border-color:var(--line)}
+.top .badge{font-size:.65rem;background:transparent}
+main{width:min(calc(100% - 32px),1500px);padding-block:14px}
+main[data-route=terminal]{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+main[data-route=terminal] .hero,main[data-route=terminal] .metrics,main[data-route=terminal] .terminal-layout{grid-column:1;margin:0}
+.hero,main[data-route=terminal] .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.43fr) auto;align-items:center;gap:16px;padding:16px 20px;min-height:110px;background:linear-gradient(125deg,var(--panel),var(--rail));border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden}
+.hero:not(:has(.symbol-select)):not(:has(.badge)){grid-template-columns:minmax(0,1fr) minmax(105px,.43fr)}
+.hero>div.hero-copy,main[data-route=terminal] .hero>div.hero-copy{display:block;min-width:0}
+.hero .eyebrow,main[data-route=terminal] .hero .eyebrow{display:block;font:600 .68rem/1.4 var(--mono);letter-spacing:.1em;color:var(--orange);margin-bottom:5px}
+.hero h1,main[data-route=terminal] .hero h1{font:750 clamp(1.65rem,3.2vw,2.8rem)/1.07 var(--title);letter-spacing:-.04em;text-wrap:balance}
+.hero p,main[data-route=terminal] .hero p{font:400 .98rem/1.35 var(--body);margin:5px 0 0;color:var(--muted);max-width:58ch}
+.paper-chamber{display:block!important;position:relative;align-self:center;justify-self:end;max-width:260px;width:100%;min-width:0;color:var(--green);pointer-events:none}
+.paper-chamber svg{display:block;width:100%;height:auto;max-height:86px}
+.paper-chamber span{display:block;color:var(--muted);font:600 .53rem/1.3 var(--mono);letter-spacing:.1em;text-align:right}
+.chamber-sculpt{animation:chamber-hover 6s ease-in-out infinite;transform-box:view-box;transform-origin:172px 73px}
+.chamber-rings{animation:chamber-angle 14s ease-in-out infinite alternate;transform-box:view-box;transform-origin:172px 73px}
+.chamber-light{animation:chamber-signal 3s ease-in-out infinite alternate}
+@keyframes chamber-hover{50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes chamber-angle{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes chamber-signal{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.chamber-sculpt,.chamber-rings{animation:chamber-signal 5s ease-in-out infinite alternate}}
+body[data-decorative-paused=true] :is(.chamber-sculpt,.chamber-rings,.chamber-light,.ambient i){animation-play-state:paused!important}
+main[data-route=terminal] .symbol-select,.hero .symbol-select{width:clamp(100px,13vw,190px);display:grid;grid-template-columns:1fr;gap:5px;min-width:0;font:600 .72rem var(--mono)}
+main[data-route=terminal] .symbol-select select,.hero .symbol-select select{width:100%;min-height:44px;max-height:none;font-size:.92rem}
+.metrics,main[data-route=terminal] .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px;padding:0;border:0;background:none}
+.metrics .stat,main[data-route=terminal] .metrics .stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:6px;border-left:3px solid var(--green);min-height:72px;padding:12px 14px}
+.metrics .stat+.stat{border-left:3px solid var(--green)}
+.metrics .stat small,main[data-route=terminal] .metrics .stat small{font:600 .74rem/1.25 var(--body);letter-spacing:.045em;white-space:normal;text-transform:uppercase}
+.metrics .stat .metric,main[data-route=terminal] .metrics .stat .metric{font:650 clamp(1rem,1.9vw,1.55rem)/1.2 var(--mono);letter-spacing:-.04em;overflow-wrap:normal}
+.panel,.terminal-layout .panel{border-radius:8px;padding:14px;background:var(--panel);box-shadow:0 7px 20px var(--shadow);overflow:hidden}
+.terminal-layout{gap:10px;align-items:start}
+.terminal-side{gap:10px}
+.panel-heading,.terminal-layout .market-panel .panel-heading{padding:11px 14px;margin:-14px -14px 0;min-height:48px;background:var(--rail);border-bottom:1px solid var(--line)}
+.panel h2,.terminal-layout .panel h2{font:700 clamp(1.05rem,1.55vw,1.25rem)/1.2 var(--body);color:var(--ink)}
+.panel .eyebrow,.terminal-layout .panel .eyebrow{font:600 .63rem/1.3 var(--mono);letter-spacing:.06em;color:var(--orange)}
+.terminal-layout .market-panel .panel-heading .eyebrow{display:block}
+.terminal-layout .market-panel .chart{max-height:none;height:auto}
+.market-panel .chart-wrap,.terminal-layout .market-panel .chart-wrap{margin-top:7px}
+.chart-readout{padding:10px;font:500 .72rem/1.5 var(--mono);background:var(--rail)}
+.book,.terminal-layout .book-row{font:500 .79rem/1.25 var(--mono)}
+.book-head,.terminal-layout .book-head{font:600 .64rem/1.4 var(--body)}
+.terminal-layout .panel :is(label,input,select,button){font-family:var(--body);font-size:.96rem}
+.terminal-layout .panel label{font-size:.92rem}
+.primary{background:#80efbc;color:#0b2e20;border:1px solid #087148}
+html[data-theme=light] .primary{background:#d2f3e1;color:#0d3d28;border:1px solid #087148}
+.ticket-panel .rule,.muted,.agent p{font-size:.9rem;line-height:1.4}
+.table-scroll table{min-width:480px}.table-scroll td,.table-scroll th{font-family:var(--mono);font-size:.82rem}.global-table td:first-child strong{font-size:.9rem}
+.panel .chart:focus-visible{outline:2px solid var(--orange);outline-offset:-2px}
+button,input,select{border-color:var(--control-edge)}
+footer{font-size:.92rem}
+body.first-load .panel{animation:none}
+@media(min-width:1200px){.terminal-layout{grid-template-columns:minmax(0,2.1fr) minmax(220px,.83fr) minmax(275px,1fr)}.terminal-layout .market-panel,.terminal-layout .depth-panel{height:auto;min-height:0}.terminal-layout .terminal-side{display:grid;grid-template-rows:auto auto;align-self:start}}
+@media(max-width:850px){.top nav a{font-size:.88rem;padding-inline:4px}.hero,main[data-route=terminal] .hero{gap:10px;padding:12px 14px}.metrics .stat,main[data-route=terminal] .metrics .stat{padding:9px 10px;min-height:63px}.paper-chamber svg{max-height:68px}}
+@media(max-width:520px){main{width:calc(100% - 24px);padding-block:8px}.top{padding-block:7px}.top .brand{font-size:.79rem}.top .brand small{font-size:.53rem}.top .badge{font-size:.6rem}.top nav a{font-size:.92rem;min-height:44px}.hero,main[data-route=terminal] .hero{grid-template-columns:minmax(0,1fr) minmax(82px,.36fr);gap:8px;min-height:0;padding:11px;align-items:center}.hero:not(:has(.symbol-select)):not(:has(.badge)){display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,.36fr)}.hero h1,main[data-route=terminal] .hero h1{font-size:1.45rem}.hero p,main[data-route=terminal] .hero p{font-size:.91rem}.hero .eyebrow,main[data-route=terminal] .hero .eyebrow{font-size:.57rem}.hero .symbol-select,main[data-route=terminal] .symbol-select{grid-column:1/-1;width:100%;grid-template-columns:minmax(0,1fr) minmax(110px,1fr);align-items:center}.paper-chamber span{font-size:.46rem;letter-spacing:0;text-align:center}.paper-chamber svg{max-height:55px}.metrics,main[data-route=terminal] .metrics{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}.metrics .stat:last-child{grid-column:1/-1}.metrics .stat,main[data-route=terminal] .metrics .stat{min-height:56px;padding:8px}.metrics .stat small,main[data-route=terminal] .metrics .stat small{font-size:.64rem}.metrics .stat .metric,main[data-route=terminal] .metrics .stat .metric{font-size:1.03rem}.panel,.terminal-layout .panel{padding:12px}.panel-heading,.terminal-layout .market-panel .panel-heading{margin:-12px -12px 0;padding:9px 12px}.terminal-layout .panel h2{font-size:1.06rem}.terminal-layout .panel .eyebrow{font-size:.6rem}.chart-readout{font-size:.72rem;overflow-wrap:anywhere}.hero .badge{justify-self:start;grid-column:1/-1}.book-row{font-size:.84rem}}
+
+/* Instrument mode keeps the work surface above the fold. The exhibition
+   object is a compact rail here; larger storytelling remains on other routes. */
+main[data-route=terminal]{padding-block:7px;gap:6px}
+main[data-route=terminal] .hero{min-height:0;margin:0;padding:7px 14px;gap:12px}
+main[data-route=terminal] .hero h1{font-size:clamp(1.35rem,2.2vw,2rem);line-height:1.08}
+main[data-route=terminal] .hero .eyebrow{font-size:.62rem;margin-bottom:2px}
+main[data-route=terminal] .hero p{font-size:.88rem;line-height:1.25;margin-top:3px;max-width:70ch}
+main[data-route=terminal] .paper-chamber svg{max-height:58px}
+main[data-route=terminal] .paper-chamber span{font-size:.49rem}
+main[data-route=terminal] .metrics{margin:0;gap:6px}
+main[data-route=terminal] .metrics .stat{padding:6px 11px;min-height:54px;gap:3px}
+main[data-route=terminal] .metrics .stat .metric{font-size:clamp(1rem,1.45vw,1.3rem)}
+main[data-route=terminal] .metrics .stat small{font-size:.66rem}
+main[data-route=terminal] .terminal-layout{margin-top:0}
+@media(min-width:1200px){.top{padding-block:7px}.terminal-layout .book-row{padding-block:9px}}
+@media(max-width:520px){main[data-route=terminal] .hero{padding:9px;gap:6px}main[data-route=terminal] .hero h1{font-size:1.36rem}main[data-route=terminal] .hero .symbol-select{gap:5px}main[data-route=terminal] .paper-chamber svg{max-height:47px}main[data-route=terminal] .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}main[data-route=terminal] .metrics .stat:last-child{grid-column:auto}main[data-route=terminal] .metrics .stat{min-height:56px;padding:6px 5px}main[data-route=terminal] .metrics .stat .metric{font-size:.85rem}main[data-route=terminal] .metrics .stat small{font-size:.58rem;line-height:1.12}}
+@media(max-width:360px){main[data-route=terminal] .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}main[data-route=terminal] .metrics .stat:last-child{grid-column:1/-1}main[data-route=terminal] .metrics .stat .metric{font-size:.96rem}}
+
+/* Paper Assay — original visual subject reserved for learning rather than
+   displacing chart, order and ledger task surfaces. The exact same paper
+   emblem and compact schematic remain on the instrument rails. */
+main[data-route=learning] .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.85fr);padding:clamp(18px,3vw,36px);gap:clamp(16px,4vw,48px);border:0;border-bottom:1px solid var(--line);background:linear-gradient(110deg,var(--panel),var(--bg));min-height:0}
+main[data-route=learning] .hero h1{font-size:clamp(2.3rem,5.4vw,4.55rem);max-width:11ch;line-height:.99;font-weight:720;letter-spacing:-.045em;margin:8px 0}
+main[data-route=learning] .hero p{max-width:42ch;font-size:1.2rem;line-height:1.5;margin:11px 0 0}
+.paper-exhibit{margin:0;position:relative;isolation:isolate;display:block;max-width:540px;width:100%;justify-self:end;overflow:hidden;border-radius:3px;background:#161615;color:#d8ded4}
+.paper-exhibit picture{display:block;overflow:hidden;aspect-ratio:3/2;position:relative}
+.paper-exhibit img{display:block;width:100%;height:100%;object-fit:contain;transform-origin:65% 47%;animation:paper-material-drift 10s ease-in-out infinite alternate}
+.paper-exhibit-light{position:absolute;inset:0 0 22px;pointer-events:none;background:linear-gradient(108deg,transparent 35%,#eac99b13 50%,transparent 65%);transform:translateX(-110%);animation:paper-material-sweep 8s ease-in-out infinite}
+.paper-exhibit figcaption{position:relative;padding:8px 10px;border-top:1px solid #5e5e53;background:#181a18;color:#cad3ca;font:600 .62rem/1.4 var(--mono);letter-spacing:.075em}
+@keyframes paper-material-drift{from{transform:scale(1.008) translate3d(-.3%,0,0)}to{transform:scale(1.04) translate3d(.7%,0,0)}}
+@keyframes paper-material-sweep{0%,24%{transform:translateX(-110%)}72%,100%{transform:translateX(110%)}}
+.paper-exhibit[data-art-visible=false] :is(img,.paper-exhibit-light),body[data-decorative-paused=true] .paper-exhibit :is(img,.paper-exhibit-light){animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.paper-exhibit img,.paper-exhibit-light{transform:none;animation:paper-gentle 6s ease-in-out infinite alternate}}
+@keyframes paper-gentle{from{opacity:.96}to{opacity:1}}
+main[data-route=learning] .learning-chapters{counter-reset:learning;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+main[data-route=learning] .learning-chapters .panel{counter-increment:learning;position:relative;isolation:isolate;min-height:156px;padding:20px clamp(14px,2vw,28px);border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+main[data-route=learning] .learning-chapters .panel::after{content:counter(learning,decimal-leading-zero);position:absolute;z-index:-1;right:12px;top:4px;color:var(--green);opacity:.085;font:650 4.5rem/1 var(--title);letter-spacing:-.08em}
+main[data-route=learning] .learning-chapters .panel h2{font-size:1.43rem;margin:6px 0 9px}
+main[data-route=learning] .learning-chapters .panel p{max-width:58ch;font-size:1.05rem;line-height:1.45}
+@media(max-width:780px){main[data-route=learning] .hero{grid-template-columns:minmax(0,1fr) minmax(150px,.6fr);padding:16px;gap:14px}main[data-route=learning] .hero h1{font-size:clamp(1.9rem,5.8vw,3.3rem)}main[data-route=learning] .hero p{font-size:1rem}.paper-exhibit figcaption{font-size:.56rem}}
+@media(max-width:480px){main[data-route=learning] .hero{grid-template-columns:minmax(0,1fr);padding:13px 0;gap:12px}main[data-route=learning] .hero h1{max-width:18ch;font-size:clamp(2rem,10vw,2.75rem)}main[data-route=learning] .hero p{font-size:1rem;margin:6px 0 0}.paper-exhibit{max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.paper-exhibit picture{aspect-ratio:2/1;max-height:132px}.paper-exhibit img{object-fit:cover;object-position:75% center}.paper-exhibit figcaption{max-width:86px;border-top:0;border-left:1px solid #5e5e53;padding:7px;font-size:.53rem}.paper-exhibit-light{inset:0}main[data-route=learning] .learning-chapters{grid-template-columns:minmax(0,1fr);gap:6px}main[data-route=learning] .learning-chapters .panel{min-height:0;padding:14px 7px}main[data-route=learning] .learning-chapters .panel h2{font-size:1.27rem}main[data-route=learning] .learning-chapters .panel p{font-size:1rem}}
+.paper-chamber .paper-rail-photo{display:block;position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 10px);object-fit:cover;object-position:71% 50%;pointer-events:none;mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 96%,transparent 100%);border-radius:2px;opacity:.88}
+.paper-chamber svg{position:relative}
+.paper-chamber span{position:relative}
+@media(max-width:520px){.paper-chamber .paper-rail-photo{mask-image:none;object-fit:contain;object-position:center;border-radius:2px}}
+
+/* At handheld widths, decoration yields to the ticket and market. */
+@media(max-width:520px){
+ main[data-route=terminal] .hero{grid-template-columns:minmax(0,1fr)}
+ main[data-route=terminal] .paper-chamber{display:none!important}
+ main[data-route=terminal] .hero .symbol-select{grid-column:1}
+}
+
+/* Existing generic :not(:has()) selector has stronger specificity; repeat
+   the exact matching learning context to ensure genuine mobile art width. */
+@media(max-width:480px){
+ main[data-route=learning] .hero:not(:has(.symbol-select)):not(:has(.badge)){grid-template-columns:minmax(0,1fr)}
+ main[data-route=learning] .paper-exhibit{min-width:0;width:100%}
+}
+
+/* Reserve the first viewport before the synchronous desk renderer mounts.
+   The real route determines document height as soon as main has content;
+   the footer cannot flash at the top and shift below the fold. */
+main#desk:empty{min-height:100vh;min-height:100svh}
